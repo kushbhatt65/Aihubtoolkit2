@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>NexusAI — All Free AI Tools in One Place</title>
+<meta name="description" content="NexusAI is your one-stop AI tools directory. Find free AI tools for photo, video, coding, study and more. Get Canva Pro, AI consultations and premium services."/>
+<meta name="keywords" content="free AI tools,AI directory,Canva Pro,AI photo editing,AI video,AI coding,AI study"/>
+<meta property="og:title" content="NexusAI — All Free AI Tools in One Place"/>
+<meta property="og:description" content="Find, Compare and Get Access to the Best AI Tools for Every Task."/>
+<meta property="og:type" content="website"/>
+<!-- Google Font: Plus Jakarta Sans — modern, premium, highly readable -->
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" media="print" onload="this.media='all'"/>
+<style>
+/* ============================================================
+   NEXUSAI — Full Stylesheet
+   Font: Plus Jakarta Sans (falls back to system-ui instantly)
+   ============================================================ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+:root{
+  --bg:#05050e;
+  --bg2:#09091a;
+  --card:rgba(255,255,255,0.038);
+  --cardh:rgba(255,255,255,0.068);
+  --b:rgba(255,255,255,0.08);
+  --ba:rgba(124,58,237,0.48);
+  --text:#eeeeff;
+  --muted:#8a8aaa;
+  --dim:#4e4e66;
+  --acc:#7c3aed;
+  --acc2:#3b82f6;
+  --g:linear-gradient(135deg,#7c3aed,#3b82f6);
+  --g2:linear-gradient(135deg,#8b5cf6,#06b6d4);
+  --glow:0 0 44px rgba(124,58,237,0.22);
+  --r:16px;
+  --rs:10px;
+  --nh:70px;
+  --font:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;
+}
+body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:16px;line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit}
+button{font-family:var(--font);cursor:pointer}
+img{display:block}
+
+/* ── SCROLL PROGRESS ── */
+#sp{position:fixed;top:0;left:0;height:2px;background:var(--g);width:0;z-index:9999;transition:width .08s linear}
+
+/* ── NAVBAR ── */
+.nav{position:fixed;top:0;left:0;right:0;height:var(--nh);z-index:1000;transition:background .3s,border-bottom .3s}
+.nav.on{background:rgba(5,5,14,.94);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-bottom:1px solid var(--b)}
+.nav-in{max-width:1300px;margin:0 auto;padding:0 1.75rem;height:100%;display:flex;align-items:center;justify-content:space-between;gap:1.5rem}
+.logo{display:flex;align-items:center;gap:9px;font-size:1.3rem;font-weight:800;letter-spacing:-0.5px}
+.logo-hex{font-size:1.35rem;background:var(--g);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.navlinks{display:flex;align-items:center;gap:2rem}
+.navlinks a{color:var(--muted);font-size:.875rem;font-weight:500;transition:color .2s}
+.navlinks a:hover{color:var(--text)}
+.btn-cta{padding:9px 22px;background:var(--g);color:#fff;border-radius:50px;font-size:.85rem;font-weight:700;border:none;transition:opacity .2s,transform .2s;white-space:nowrap;letter-spacing:.2px}
+.btn-cta:hover{opacity:.88;transform:translateY(-1px)}
+.hbg{display:none;flex-direction:column;gap:5px;background:none;border:none;padding:4px}
+.hbg span{display:block;width:22px;height:2px;background:var(--text);border-radius:2px;transition:all .3s}
+
+/* ── HERO ── */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:calc(var(--nh)+2.5rem) 1.75rem 5rem}
+.hero-bg{position:absolute;inset:0;overflow:hidden}
+.orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.18;animation:of 10s ease-in-out infinite}
+.o1{width:580px;height:580px;background:#7c3aed;top:-200px;left:-160px}
+.o2{width:500px;height:500px;background:#3b82f6;top:60px;right:-100px;animation-duration:12s;animation-direction:reverse}
+.o3{width:400px;height:400px;background:#06b6d4;bottom:-100px;left:40%;animation-duration:14s}
+@keyframes of{0%,100%{transform:translate(0,0)}50%{transform:translate(28px,-28px)}}
+.grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.02) 1px,transparent 1px);background-size:56px 56px}
+.hero-c{position:relative;z-index:2;text-align:center;max-width:840px}
+.hero-badge{display:inline-flex;align-items:center;gap:9px;background:rgba(124,58,237,.13);border:1px solid rgba(124,58,237,.28);border-radius:50px;padding:6px 18px;font-size:.78rem;font-weight:600;color:#c4b5fd;margin-bottom:1.75rem;letter-spacing:.3px}
+.bdot{width:7px;height:7px;background:#a855f7;border-radius:50%;animation:pulse 2.2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.75)}}
+.hero-h{font-size:clamp(2.8rem,7.5vw,5.8rem);font-weight:800;line-height:1.05;letter-spacing:-2.5px;margin-bottom:1.35rem}
+.hero-h span{display:block}
+.gt{background:var(--g2);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{font-size:clamp(1rem,1.9vw,1.18rem);color:var(--muted);max-width:560px;margin:0 auto 2.5rem;line-height:1.8;font-weight:400}
+.hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-bottom:3.25rem}
+.btn-p{display:inline-flex;align-items:center;gap:7px;padding:14px 28px;background:var(--g);color:#fff;border-radius:50px;font-weight:700;font-size:.93rem;border:none;transition:transform .2s,box-shadow .2s;cursor:pointer;letter-spacing:.2px}
+.btn-p:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(124,58,237,.38)}
+.btn-o{display:inline-flex;align-items:center;gap:7px;padding:14px 28px;background:transparent;color:var(--text);border-radius:50px;font-weight:500;font-size:.93rem;border:1px solid var(--b);transition:all .2s;cursor:pointer}
+.btn-o:hover{border-color:var(--ba);background:rgba(124,58,237,.08);transform:translateY(-2px)}
+.stats{display:flex;align-items:center;justify-content:center;gap:2.5rem;flex-wrap:wrap}
+.stat{text-align:center}
+.stn{font-size:2rem;font-weight:800;background:var(--g);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1}
+.stl{display:block;font-size:.78rem;color:var(--muted);margin-top:4px;font-weight:500}
+.sdiv{width:1px;height:40px;background:var(--b)}
+.scroll-hint{position:absolute;bottom:1.5rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:7px;color:var(--dim);font-size:.68rem;letter-spacing:1.5px;text-transform:uppercase}
+.sl{width:1px;height:36px;background:linear-gradient(to bottom,var(--dim),transparent);animation:sp2 2.2s ease-in-out infinite}
+@keyframes sp2{0%,100%{opacity:1}50%{opacity:.25}}
+
+/* ── LAYOUT ── */
+.wrap{max-width:1300px;margin:0 auto;padding:0 1.75rem}
+.sec{padding:6rem 0}
+.sec-alt{background:var(--bg2)}
+.sh{text-align:center;margin-bottom:3rem}
+.stag{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#a855f7;background:rgba(124,58,237,.1);border:1px solid rgba(124,58,237,.22);padding:4px 14px;border-radius:50px;margin-bottom:.9rem}
+.stitle{font-size:clamp(1.9rem,3.8vw,2.9rem);font-weight:800;letter-spacing:-1px;margin-bottom:.65rem;line-height:1.1}
+.ssub{font-size:.95rem;color:var(--muted);max-width:500px;margin:0 auto;font-weight:400}
+
+/* ── SEARCH ── */
+.swrap{position:relative;max-width:640px;margin:0 auto 1.85rem}
+.sico{position:absolute;left:18px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+.sinp{width:100%;padding:15px 48px 15px 52px;background:rgba(255,255,255,.042);border:1px solid var(--b);border-radius:50px;color:var(--text);font-family:var(--font);font-size:.95rem;font-weight:400;outline:none;transition:border-color .2s,box-shadow .2s,background .2s}
+.sinp:focus{border-color:rgba(124,58,237,.55);box-shadow:0 0 0 4px rgba(124,58,237,.09);background:rgba(255,255,255,.055)}
+.sinp::placeholder{color:var(--dim)}
+.scx{position:absolute;right:16px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--muted);font-size:.82rem;padding:5px 7px;border-radius:50%;opacity:0;transition:opacity .2s;cursor:pointer}
+.scx.on{opacity:1}
+.scx:hover{color:var(--text);background:rgba(255,255,255,.09)}
+.ftabs{display:flex;gap:.45rem;flex-wrap:wrap;justify-content:center;margin-bottom:1.65rem}
+.ft{padding:7px 17px;background:rgba(255,255,255,.038);border:1px solid var(--b);border-radius:50px;color:var(--muted);font-size:.8rem;font-family:var(--font);font-weight:500;cursor:pointer;transition:all .2s;white-space:nowrap}
+.ft:hover{border-color:rgba(124,58,237,.38);color:var(--text);background:rgba(124,58,237,.07)}
+.ft.act{background:var(--g);border-color:transparent;color:#fff;font-weight:700}
+.tcnt{text-align:center;color:var(--muted);font-size:.8rem;margin-bottom:1.85rem}
+.tcnt b{color:#a855f7;font-weight:700}
+
+/* ── TOOL CARDS ── */
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(272px,1fr));gap:1.1rem}
+.tc{background:var(--card);border:1px solid var(--b);border-radius:var(--r);padding:1.4rem;display:flex;flex-direction:column;gap:.95rem;transition:border-color .28s,box-shadow .28s,transform .28s,background .28s;position:relative;overflow:hidden}
+.tc::after{content:'';position:absolute;inset:0;border-radius:var(--r);background:var(--g);opacity:0;transition:opacity .28s;pointer-events:none}
+.tc:hover{border-color:rgba(124,58,237,.5);box-shadow:var(--glow),0 18px 48px rgba(0,0,0,.3);transform:translateY(-4px);background:var(--cardh)}
+.tc-top{display:flex;align-items:flex-start;justify-content:space-between;gap:.7rem}
+.tlog{width:46px;height:46px;border-radius:11px;background:rgba(255,255,255,.055);border:1px solid var(--b);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;padding:7px}
+.tlog img{width:100%;height:100%;object-fit:contain;border-radius:5px}
+.ttag{font-size:.65rem;font-weight:700;letter-spacing:.6px;text-transform:uppercase;padding:3px 9px;border-radius:50px;border:1px solid;white-space:nowrap;flex-shrink:0}
+.tp{color:#f59e0b;border-color:rgba(245,158,11,.3);background:rgba(245,158,11,.08)}
+.tv{color:#ef4444;border-color:rgba(239,68,68,.3);background:rgba(239,68,68,.08)}
+.ta{color:#8b5cf6;border-color:rgba(139,92,246,.3);background:rgba(139,92,246,.08)}
+.ts{color:#10b981;border-color:rgba(16,185,129,.3);background:rgba(16,185,129,.08)}
+.tco{color:#06b6d4;border-color:rgba(6,182,212,.3);background:rgba(6,182,212,.08)}
+.td{color:#ec4899;border-color:rgba(236,72,153,.3);background:rgba(236,72,153,.08)}
+.tw{color:#f97316;border-color:rgba(249,115,22,.3);background:rgba(249,115,22,.08)}
+.tpr{color:#3b82f6;border-color:rgba(59,130,246,.3);background:rgba(59,130,246,.08)}
+.ttr{color:#14b8a6;border-color:rgba(20,184,166,.3);background:rgba(20,184,166,.08)}
+.tname{font-size:1rem;font-weight:700;color:var(--text);margin-bottom:3px}
+.tdesc{font-size:.82rem;color:var(--muted);line-height:1.62;flex:1}
+.tvis{display:inline-flex;align-items:center;gap:5px;padding:8px 16px;background:rgba(255,255,255,.048);border:1px solid var(--b);border-radius:50px;color:var(--text);font-size:.78rem;font-weight:600;transition:all .2s;align-self:flex-start}
+.tvis:hover{background:var(--g);border-color:transparent;color:#fff}
+.nores{text-align:center;padding:3.5rem;color:var(--muted)}
+.nores-i{font-size:2.5rem;margin-bottom:.75rem}
+.nores h3{font-size:1.3rem;font-weight:700;color:var(--text);margin-bottom:.4rem}
+
+/* ── FEATURED SLIDER ── */
+.slid-wrap{overflow:hidden;border-radius:var(--r);margin-bottom:1.35rem}
+.slid-track{display:flex;transition:transform .5s cubic-bezier(.4,0,.2,1)}
+.fcard{min-width:100%;background:linear-gradient(135deg,rgba(124,58,237,.13),rgba(59,130,246,.07));border:1px solid rgba(124,58,237,.2);border-radius:var(--r);padding:2.75rem;display:flex;gap:2.5rem;align-items:center}
+.fcard-ico{width:88px;height:88px;border-radius:20px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden;padding:10px}
+.fcard-ico img{width:100%;height:100%;object-fit:contain}
+.fcard-info{flex:1}
+.fcard-tag{font-size:.7rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#a855f7;margin-bottom:.65rem}
+.fcard-name{font-size:1.9rem;font-weight:800;letter-spacing:-.5px;margin-bottom:.7rem}
+.fcard-desc{color:var(--muted);font-size:.92rem;line-height:1.75;margin-bottom:1.4rem;max-width:480px}
+.sc{display:flex;align-items:center;justify-content:center;gap:.85rem}
+.sb{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.055);border:1px solid var(--b);color:var(--text);cursor:pointer;font-size:.95rem;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.sb:hover{background:var(--g);border-color:transparent}
+.sdots{display:flex;gap:7px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--b);cursor:pointer;transition:all .25s;border:none}
+.dot.act{background:#a855f7;width:22px;border-radius:4px}
+
+/* ── SERVICES ── */
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(295px,1fr));gap:1.4rem}
+.sc2{background:var(--card);border:1px solid var(--b);border-radius:var(--r);padding:1.9rem;display:flex;flex-direction:column;gap:.95rem;transition:all .3s;position:relative}
+.sc2.hot{border-color:rgba(124,58,237,.4);background:linear-gradient(135deg,rgba(124,58,237,.09),rgba(59,130,246,.04))}
+.sc2.hot::before{content:'⭐ Most Popular';position:absolute;top:-1px;right:1.25rem;font-size:.65rem;font-weight:700;background:var(--g);color:#fff;padding:4px 12px;border-radius:0 0 10px 10px;letter-spacing:.3px}
+.sc2:hover{transform:translateY(-5px);border-color:var(--ba);box-shadow:var(--glow)}
+.sc2-ico{font-size:1.8rem;width:54px;height:54px;background:rgba(255,255,255,.055);border-radius:14px;display:flex;align-items:center;justify-content:center;border:1px solid var(--b)}
+.sc2-title{font-size:1.08rem;font-weight:700;line-height:1.3}
+.sc2-desc{font-size:.82rem;color:var(--muted);line-height:1.65;flex:1}
+/* Included items */
+.sc2-inc{display:flex;flex-direction:column;gap:4px}
+.inc-row{display:flex;align-items:center;gap:7px;font-size:.79rem;color:var(--muted)}
+.inc-row span{color:#10b981;font-size:.85rem}
+.sc2-price{font-size:1.6rem;font-weight:800;background:var(--g);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.psfx{font-size:.77rem;color:var(--muted);-webkit-text-fill-color:var(--muted);font-weight:400}
+.sbtn{padding:12px 22px;border-radius:50px;border:none;font-family:var(--font);font-weight:700;font-size:.87rem;cursor:pointer;transition:opacity .2s,transform .2s;text-align:center;background:var(--g);color:#fff;letter-spacing:.2px}
+.sbtn:hover{opacity:.88;transform:translateY(-1px)}
+.sbtn.out{background:transparent;border:1.5px solid rgba(124,58,237,.45);color:#c4b5fd}
+.sbtn.out:hover{background:rgba(124,58,237,.1)}
+
+/* ── CONTACT ── */
+.cwrap{display:grid;grid-template-columns:300px 1fr;gap:3rem;max-width:940px;margin:0 auto}
+.cinfo{display:flex;flex-direction:column;gap:1rem}
+.ci{display:flex;align-items:flex-start;gap:.9rem;background:var(--card);border:1px solid var(--b);border-radius:var(--rs);padding:1.2rem;transition:border-color .2s}
+.ci:hover{border-color:rgba(124,58,237,.3)}
+.cico{font-size:1.25rem;flex-shrink:0;margin-top:1px}
+.ci strong{display:block;font-weight:700;margin-bottom:3px;font-size:.85rem}
+.ci span,.ci a{font-size:.82rem;color:var(--muted);word-break:break-all;line-height:1.5}
+.ci a:hover{color:#a855f7}
+.cform{display:flex;flex-direction:column;gap:.95rem}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:.95rem}
+.fg{display:flex;flex-direction:column;gap:5px}
+.fg label{font-size:.8rem;font-weight:600;color:var(--muted);letter-spacing:.2px}
+.fg input,.fg select,.fg textarea{background:rgba(255,255,255,.04);border:1px solid var(--b);border-radius:var(--rs);padding:11px 15px;color:var(--text);font-family:var(--font);font-size:.87rem;outline:none;transition:border-color .2s,box-shadow .2s;-webkit-appearance:none;appearance:none}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:rgba(124,58,237,.55);box-shadow:0 0 0 3px rgba(124,58,237,.09)}
+.fg select option{background:#09091a;color:var(--text)}
+.fg textarea{resize:vertical}
+.fok{text-align:center;padding:.9rem;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.3);border-radius:var(--rs);color:#34d399;font-size:.84rem;font-weight:500;display:none}
+
+/* ── FOOTER ── */
+footer{background:var(--bg2);border-top:1px solid var(--b);padding:3.75rem 0 1.75rem}
+.fg2{display:grid;grid-template-columns:2.2fr 1fr 1fr 1fr;gap:2.75rem;margin-bottom:2.75rem}
+.fb p{font-size:.82rem;color:var(--muted);line-height:1.72;max-width:270px;margin-top:.9rem}
+.fc h4{font-size:.85rem;font-weight:700;margin-bottom:.85rem;color:var(--text)}
+.fc a{display:block;font-size:.81rem;color:var(--muted);margin-bottom:.55rem;transition:color .2s;font-weight:400}
+.fc a:hover{color:#a855f7}
+.fbot{border-top:1px solid var(--b);padding-top:1.4rem;display:flex;justify-content:space-between;align-items:center;font-size:.75rem;color:var(--dim);flex-wrap:wrap;gap:.75rem}
+
+/* ── PAYMENT MODAL ── */
+.mov{position:fixed;inset:0;background:rgba(0,0,0,.84);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);z-index:9100;display:none;align-items:center;justify-content:center;padding:1.5rem}
+.mov.open{display:flex}
+.modal{background:#0c0c1e;border:1px solid rgba(124,58,237,.32);border-radius:20px;padding:2.4rem;max-width:440px;width:100%;position:relative;animation:mi .26s ease}
+@keyframes mi{from{opacity:0;transform:scale(.93) translateY(16px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.mcl{position:absolute;top:.95rem;right:.95rem;background:rgba(255,255,255,.07);border:none;border-radius:50%;width:30px;height:30px;color:var(--muted);cursor:pointer;font-size:.82rem;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.mcl:hover{background:rgba(255,255,255,.13);color:var(--text)}
+.mico{font-size:2.2rem;margin-bottom:.85rem}
+.mt{font-size:1.3rem;font-weight:800;margin-bottom:.4rem;letter-spacing:-.3px}
+.md{color:var(--muted);font-size:.85rem;margin-bottom:1.25rem;line-height:1.6}
+.mp{font-size:1.85rem;font-weight:800;background:var(--g);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:1.4rem}
+.mpn{font-size:.76rem;color:var(--muted);-webkit-text-fill-color:var(--muted);font-weight:400}
+/* Payment contact box — the main CTA */
+.pay-contact{background:rgba(124,58,237,.1);border:1px solid rgba(124,58,237,.28);border-radius:var(--rs);padding:1.25rem;display:flex;flex-direction:column;gap:.75rem}
+.pay-contact-title{font-size:.8rem;font-weight:700;color:#c4b5fd;letter-spacing:.5px;text-transform:uppercase;margin-bottom:.1rem}
+.pay-row{display:flex;align-items:center;gap:.75rem;padding:.7rem .9rem;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:8px;text-decoration:none;transition:background .2s,border-color .2s}
+.pay-row:hover{background:rgba(124,58,237,.15);border-color:rgba(124,58,237,.35)}
+.pay-row-ico{font-size:1.2rem;flex-shrink:0}
+.pay-row-info{flex:1}
+.pay-row-label{font-size:.72rem;color:var(--muted);font-weight:500}
+.pay-row-val{font-size:.92rem;font-weight:700;color:var(--text)}
+.pay-divider{text-align:center;font-size:.75rem;color:var(--dim);position:relative}
+.pay-divider::before,.pay-divider::after{content:'';position:absolute;top:50%;width:42%;height:1px;background:var(--b)}
+.pay-divider::before{left:0}.pay-divider::after{right:0}
+.pay-upi-box{background:rgba(255,255,255,.04);border:1px solid var(--b);border-radius:8px;padding:.9rem}
+.upi-label{font-size:.75rem;color:var(--muted);margin-bottom:.3rem;font-weight:500}
+.upi-val{font-size:1.05rem;font-weight:700;color:#c4b5fd;letter-spacing:.5px}
+.pay-note{font-size:.75rem;color:var(--muted);line-height:1.6;padding:.75rem;background:rgba(16,185,129,.06);border:1px solid rgba(16,185,129,.15);border-radius:8px}
+.pay-note strong{color:#34d399}
+.ms{text-align:center;padding:.75rem 0;display:none}
+.ms-ico{font-size:2.8rem;margin-bottom:.7rem}
+.ms h4{font-size:1.15rem;font-weight:800;color:#34d399;margin-bottom:.45rem}
+.ms p{color:var(--muted);font-size:.84rem;line-height:1.6}
+
+/* ── BACK TO TOP ── */
+#btt{position:fixed;bottom:1.75rem;right:1.75rem;width:42px;height:42px;background:var(--g);color:#fff;border:none;border-radius:50%;font-size:.95rem;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;transform:translateY(18px);transition:opacity .3s,transform .3s;z-index:500;box-shadow:0 4px 20px rgba(124,58,237,.4)}
+#btt.on{opacity:1;transform:translateY(0)}
+#btt:hover{transform:translateY(-3px)!important}
+
+/* ── MOBILE NAV ── */
+.mob{position:fixed;inset:0;background:rgba(0,0,0,.9);backdrop-filter:blur(14px);z-index:8500;display:none;align-items:center;justify-content:center}
+.mob.open{display:flex}
+.mob-x{position:absolute;top:1.35rem;right:1.35rem;background:rgba(255,255,255,.08);border:none;border-radius:50%;width:40px;height:40px;color:var(--text);cursor:pointer;font-size:.9rem;display:flex;align-items:center;justify-content:center}
+.mob-nav{display:flex;flex-direction:column;align-items:center;gap:1.5rem}
+.mob-a{color:var(--text);font-size:1.7rem;font-weight:800;letter-spacing:-.5px;transition:color .2s}
+.mob-a:hover{color:#a855f7}
+
+/* ── REVEAL ANIM ── */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .55s ease,transform .55s ease}
+.rv.on{opacity:1;transform:translateY(0)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1024px){.fg2{grid-template-columns:1fr 1fr}}
+@media(max-width:768px){
+  .navlinks{display:none}
+  .hbg{display:flex}
+  .hero-h{letter-spacing:-1.2px}
+  .cwrap{grid-template-columns:1fr}
+  .frow{grid-template-columns:1fr}
+  .fg2{grid-template-columns:1fr 1fr}
+  .fb{grid-column:1/-1}
+  .fcard{flex-direction:column;padding:1.85rem;gap:1.4rem}
+  .fcard-name{font-size:1.5rem}
+  .stats{gap:1.25rem}
+  .stn{font-size:1.65rem}
+}
+@media(max-width:480px){
+  .fg2{grid-template-columns:1fr}
+  .sgrid{grid-template-columns:1fr}
+  .hero-h{font-size:2.3rem}
+  .hero-btns{flex-direction:column;align-items:center}
+}
+</style>
+</head>
+<body>
+
+<div id="sp"></div>
+
+<!-- NAVBAR -->
+<nav class="nav" id="nav">
+  <div class="nav-in">
+    <a href="#" class="logo"><span class="logo-hex">⬡</span><span>NexusAI</span></a>
+    <div class="navlinks">
+      <a href="#tools">Tools</a>
+      <a href="#services">Services</a>
+      <a href="#featured">Featured</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div style="display:flex;align-items:center;gap:.75rem">
+      <a href="#services" class="btn-cta">Get Premium</a>
+      <button class="hbg" id="hbg" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg">
+    <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+    <div class="grid-bg"></div>
+  </div>
+  <div class="hero-c">
+    <div class="hero-badge"><span class="bdot"></span>60+ Free AI Tools · Premium Services</div>
+    <h1 class="hero-h">
+      <span>All Free AI Tools</span>
+      <span class="gt">In One Place.</span>
+    </h1>
+    <p class="hero-sub">Find, Compare &amp; Get Access to the Best AI Tools for Every Task — Photo, Video, Code, Study &amp; More. Plus affordable premium services.</p>
+    <div class="hero-btns">
+      <a href="#tools" class="btn-p">Explore Tools <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a href="#services" class="btn-o">View Services</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="stn" data-t="63">0</div><span class="stl">AI Tools</span></div>
+      <div class="sdiv"></div>
+      <div class="stat"><div class="stn" data-t="9">0</div><span class="stl">Categories</span></div>
+      <div class="sdiv"></div>
+      <div class="stat"><div class="stn" data-t="8">0</div><span class="stl">Services</span></div>
+      <div class="sdiv"></div>
+      <div class="stat"><div class="stn" data-t="5000">0</div><span class="stl">Users Helped</span></div>
+    </div>
+  </div>
+  <div class="scroll-hint"><span>Scroll</span><div class="sl"></div></div>
+</section>
+
+<!-- TOOLS DIRECTORY -->
+<section class="sec sec-alt" id="tools">
+  <div class="wrap">
+    <div class="sh rv">
+      <span class="stag">Tools Directory</span>
+      <h2 class="stitle">Discover AI Tools</h2>
+      <p class="ssub">60+ curated free and freemium AI tools across every category</p>
+    </div>
+    <div class="swrap">
+      <div class="sico"><svg width="19" height="19" viewBox="0 0 20 20" fill="none"><circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.8"/><path d="M13.5 13.5L17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+      <input type="text" id="srch" class="sinp" placeholder="Search tools by name or task..." autocomplete="off"/>
+      <button class="scx" id="scx">✕</button>
+    </div>
+    <div class="ftabs">
+      <button class="ft act" data-c="all">All Tools</button>
+      <button class="ft" data-c="photo">📸 Photo</button>
+      <button class="ft" data-c="video">🎬 Video</button>
+      <button class="ft" data-c="audio">🎵 Audio</button>
+      <button class="ft" data-c="study">📚 Study</button>
+      <button class="ft" data-c="coding">💻 Coding</button>
+      <button class="ft" data-c="design">🎨 Design</button>
+      <button class="ft" data-c="writing">✍️ Writing</button>
+      <button class="ft" data-c="productivity">💼 Productivity</button>
+      <button class="ft" data-c="translation">🌐 Translation</button>
+    </div>
+    <div class="tcnt"><b id="tcnt">63</b> tools found</div>
+    <div class="tgrid" id="tgrid"></div>
+    <div class="nores" id="nores" style="display:none"><div class="nores-i">🔍</div><h3>No tools found</h3><p>Try a different keyword</p></div>
+  </div>
+</section>
+
+<!-- FEATURED SLIDER -->
+<section class="sec" id="featured">
+  <div class="wrap">
+    <div class="sh rv">
+      <span class="stag">Editor's Pick</span>
+      <h2 class="stitle">Recommended Tools</h2>
+      <p class="ssub">Hand-picked for outstanding performance and free access</p>
+    </div>
+    <div class="slid-wrap"><div class="slid-track" id="strack"></div></div>
+    <div class="sc"><button class="sb" id="sprev">&#8592;</button><div class="sdots" id="sdots"></div><button class="sb" id="snext">&#8594;</button></div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="sec sec-alt" id="services">
+  <div class="wrap">
+    <div class="sh rv">
+      <span class="stag">Premium Services</span>
+      <h2 class="stitle">What We Offer</h2>
+      <p class="ssub">Affordable subscriptions, setup help, AI consulting and more — contact us directly to get started</p>
+    </div>
+    <div class="sgrid" id="sgrid"></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec" id="faq">
+  <div class="wrap">
+    <div class="sh rv">
+      <span class="stag">Questions</span>
+      <h2 class="stitle">Frequently Asked</h2>
+    </div>
+    <div id="faqlist" style="max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:.65rem"></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="sec sec-alt" id="contact">
+  <div class="wrap">
+    <div class="sh rv">
+      <span class="stag">Get in Touch</span>
+      <h2 class="stitle">Contact Us</h2>
+      <p class="ssub">Reach out directly — we respond within 2 hours on WhatsApp</p>
+    </div>
+    <div class="cwrap">
+      <div class="cinfo">
+        <div class="ci"><span class="cico">📱</span><div><strong>WhatsApp / Call</strong><a href="https://wa.me/918643008475">+91 86430 08475</a></div></div>
+        <div class="ci"><span class="cico">📱</span><div><strong>WhatsApp / Call</strong><a href="https://wa.me/917879850970">+91 78798 50970</a></div></div>
+        <div class="ci"><span class="cico">📧</span><div><strong>Primary Email</strong><a href="mailto:kushagrab453@gmail.com">kushagrab453@gmail.com</a></div></div>
+        <div class="ci"><span class="cico">📧</span><div><strong>Support Email</strong><a href="mailto:somyaparmar02@gmail.com">somyaparmar02@gmail.com</a></div></div>
+        <div class="ci"><span class="cico">⏰</span><div><strong>Response Time</strong><span>Within 2 hours · Mon–Sat</span></div></div>
+        <!-- Quick WhatsApp CTA -->
+        <a href="https://wa.me/918643008475?text=Hi%2C%20I%20want%20to%20know%20more%20about%20NexusAI%20services" target="_blank" class="btn-p" style="justify-content:center;margin-top:.25rem">
+          💬 Chat on WhatsApp
+        </a>
+      </div>
+      <form class="cform" id="cform" novalidate>
+        <div class="frow">
+          <div class="fg"><label>Your Name</label><input type="text" id="cName" placeholder="Enter your name" required/></div>
+          <div class="fg"><label>Email Address</label><input type="email" id="cEmail" placeholder="your@email.com" required/></div>
+        </div>
+        <div class="fg"><label>Mobile Number <small style="color:var(--dim);font-weight:400">(optional)</small></label><input type="tel" id="cPhone" placeholder="+91 00000 00000"/></div>
+        <div class="fg">
+          <label>Service Required</label>
+          <select id="cService">
+            <option value="">Select a service...</option>
+            <option>Canva Pro — ₹199/month</option>
+            <option>Canva Pro — ₹499/3 months</option>
+            <option>Photoshop Setup Guidance — ₹199</option>
+            <option>AI Tool Consultation — ₹399</option>
+            <option>Student AI Toolkit — ₹499</option>
+            <option>Creator Toolkit — ₹799/month</option>
+            <option>Business AI Automation — ₹1,999</option>
+            <option>Custom AI Website — ₹4,999+</option>
+            <option>Other / Custom</option>
+          </select>
+        </div>
+        <div class="fg"><label>Message</label><textarea id="cMsg" rows="4" placeholder="Tell us what you need and we will get back to you ASAP..."></textarea></div>
+        <button type="submit" class="btn-p" style="justify-content:center;width:100%">Send Message <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M2 8l12-6-5 6 5 6-12-6z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+        <div class="fok" id="fok">✅ Message saved! We will contact you within 2 hours on WhatsApp or Email.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="fg2">
+      <div class="fb">
+        <div class="logo"><span class="logo-hex">⬡</span><span>NexusAI</span></div>
+        <p>Your one-stop platform for free AI tools, affordable premium subscriptions, and AI consulting for students, creators and businesses.</p>
+      </div>
+      <div class="fc"><h4>Quick Links</h4><a href="#tools">Tool Directory</a><a href="#services">Services</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>
+      <div class="fc"><h4>Services</h4><a href="#services">Canva Pro ₹199</a><a href="#services">Student Toolkit</a><a href="#services">Creator Toolkit</a><a href="#services">AI Consultation</a></div>
+      <div class="fc"><h4>Contact</h4><a href="https://wa.me/918643008475">+91 86430 08475</a><a href="https://wa.me/917879850970">+91 78798 50970</a><a href="mailto:kushagrab453@gmail.com">kushagrab453@gmail.com</a><a href="mailto:somyaparmar02@gmail.com">somyaparmar02@gmail.com</a></div>
+    </div>
+    <div class="fbot"><span>© 2025 NexusAI · All rights reserved</span><span>Made with ❤️ for the AI generation</span></div>
+  </div>
+</footer>
+
+<!-- PAYMENT MODAL -->
+<div class="mov" id="pmod">
+  <div class="modal">
+    <button class="mcl" id="mcl">✕</button>
+    <div class="mico">🚀</div>
+    <div class="mt" id="mt">Service Name</div>
+    <div class="md" id="md">Description here</div>
+    <div class="mp"><span id="mpr">₹199</span> <span class="mpn">pay directly to us</span></div>
+    <div id="mbtns">
+      <div class="pay-contact">
+        <div class="pay-contact-title">📲 Contact to Pay &amp; Get Access</div>
+        <a href="https://wa.me/918643008475" target="_blank" class="pay-row">
+          <span class="pay-row-ico">💬</span>
+          <div class="pay-row-info"><div class="pay-row-label">WhatsApp</div><div class="pay-row-val">+91 86430 08475</div></div>
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </a>
+        <a href="https://wa.me/917879850970" target="_blank" class="pay-row">
+          <span class="pay-row-ico">💬</span>
+          <div class="pay-row-info"><div class="pay-row-label">WhatsApp</div><div class="pay-row-val">+91 78798 50970</div></div>
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </a>
+        <div class="pay-divider">or pay via UPI</div>
+        <div class="pay-upi-box">
+          <div class="upi-label">UPI / GPay / PhonePe</div>
+          <div class="upi-val">8643008475@ybl</div>
+        </div>
+        <div class="pay-note">After payment, send screenshot on WhatsApp to <strong>+91 86430 08475</strong> and access will be delivered within <strong>2 hours</strong>.</div>
+      </div>
+    </div>
+    <div class="ms" id="ms">
+      <div class="ms-ico">🎉</div>
+      <h4>Thanks for your interest!</h4>
+      <p>Contact us on WhatsApp: <strong style="color:#c4b5fd">+91 86430 08475</strong><br/>We will set you up within 2 hours.</p>
+    </div>
+  </div>
+</div>
+
+<button id="btt" title="Back to top">↑</button>
+
+<!-- MOBILE NAV -->
+<div class="mob" id="mob">
+  <button class="mob-x" id="mobx">✕</button>
+  <div class="mob-nav">
+    <a href="#tools" class="mob-a">Tools</a>
+    <a href="#services" class="mob-a">Services</a>
+    <a href="#featured" class="mob-a">Featured</a>
+    <a href="#faq" class="mob-a">FAQ</a>
+    <a href="#contact" class="mob-a">Contact</a>
+    <a href="#services" class="btn-cta" style="margin-top:.5rem;font-size:1rem;padding:12px 28px">Get Premium</a>
+  </div>
+</div>
+
+<script>
+// ━━━━━━━━━━━━━━━━━━━━━━━━
+// DATA
+// ━━━━━━━━━━━━━━━━━━━━━━━━
+var T=[
+  {n:"Upscayl",c:"photo",d:"Free open-source AI image upscaler. Enhance resolution up to 4x without losing quality.",u:"https://upscayl.org",l:"https://upscayl.org/favicon.ico"},
+  {n:"Lets Enhance",c:"photo",d:"AI-powered image upscaling and enhancement. Perfect for low-res photos and product images.",u:"https://letsenhance.io",l:"https://letsenhance.io/favicon.ico"},
+  {n:"Remini",c:"photo",d:"AI photo enhancer that sharpens blurry faces and restores old photographs beautifully.",u:"https://remini.ai",l:"https://remini.ai/favicon.ico"},
+  {n:"Remove.bg",c:"photo",d:"Automatically removes image backgrounds in seconds. No manual work required.",u:"https://remove.bg",l:"https://www.remove.bg/favicon.ico"},
+  {n:"PhotoRoom",c:"photo",d:"Remove backgrounds and create professional product photos with AI magic.",u:"https://photoroom.com",l:"https://www.photoroom.com/favicon.ico"},
+  {n:"Adobe Firefly",c:"photo",d:"Adobe generative AI for creating stunning images, effects and text from prompts.",u:"https://firefly.adobe.com",l:"https://www.adobe.com/favicon.ico"},
+  {n:"Microsoft Designer",c:"photo",d:"AI-powered image generation by Microsoft. Free with Bing Image Creator.",u:"https://designer.microsoft.com",l:"https://designer.microsoft.com/favicon.ico"},
+  {n:"Canva AI",c:"photo",d:"Powerful AI tools inside Canva — generate images, remove backgrounds and more.",u:"https://canva.com",l:"https://www.canva.com/favicon.ico"},
+  {n:"Stable Diffusion",c:"photo",d:"Completely free, open-source AI image generator. Run locally or use online.",u:"https://stability.ai",l:"https://stability.ai/favicon.ico"},
+  {n:"Leonardo.ai",c:"photo",d:"Professional AI art generator with free daily credits. Great for illustrations.",u:"https://leonardo.ai",l:"https://leonardo.ai/favicon.ico"},
+  {n:"Ideogram",c:"photo",d:"AI image generator that excels at creating images with readable text inside.",u:"https://ideogram.ai",l:"https://ideogram.ai/favicon.ico"},
+  {n:"MyHeritage Enhancer",c:"photo",d:"Restore and animate old family photos with AI. Bring memories back to life.",u:"https://myheritage.com",l:"https://www.myheritage.com/favicon.ico"},
+  {n:"Hotpot.ai",c:"photo",d:"AI tools for photo restoration, colorization, face enhancement and background removal.",u:"https://hotpot.ai",l:"https://hotpot.ai/favicon.ico"},
+  {n:"Photopea",c:"photo",d:"Free browser-based Photoshop alternative with advanced editing. No install needed.",u:"https://photopea.com",l:"https://www.photopea.com/favicon.ico"},
+  {n:"CapCut",c:"video",d:"Free AI video editor with auto captions, background removal, effects and templates.",u:"https://capcut.com",l:"https://www.capcut.com/favicon.ico"},
+  {n:"DaVinci Resolve",c:"video",d:"Professional free video editor with AI color grading and noise reduction.",u:"https://www.blackmagicdesign.com",l:"https://www.blackmagicdesign.com/favicon.ico"},
+  {n:"Clideo",c:"video",d:"Online AI video editor. Cut, merge, resize, add subtitles and convert videos.",u:"https://clideo.com",l:"https://clideo.com/favicon.ico"},
+  {n:"Runway ML",c:"video",d:"Cutting-edge AI video generation. Text-to-video, remove backgrounds and more.",u:"https://runwayml.com",l:"https://runwayml.com/favicon.ico"},
+  {n:"Pika Labs",c:"video",d:"Free AI text-to-video generator. Create cinematic clips from simple prompts.",u:"https://pika.art",l:"https://pika.art/favicon.ico"},
+  {n:"Kling AI",c:"video",d:"High-quality AI video generation with free tier. Realistic motion and visuals.",u:"https://klingai.com",l:"https://klingai.com/favicon.ico"},
+  {n:"Luma Dream Machine",c:"video",d:"AI video generator by Luma Labs. Creates smooth, realistic videos from text.",u:"https://lumalabs.ai",l:"https://lumalabs.ai/favicon.ico"},
+  {n:"Submagic",c:"video",d:"AI-generated captions and subtitles for videos. Perfect for Reels and TikTok.",u:"https://submagic.co",l:"https://submagic.co/favicon.ico"},
+  {n:"Veed.io",c:"video",d:"Online video editor with AI auto subtitles, transcription and translation.",u:"https://veed.io",l:"https://www.veed.io/favicon.ico"},
+  {n:"Whisper by OpenAI",c:"video",d:"Free open-source speech recognition for perfect video transcription.",u:"https://openai.com/research/whisper",l:"https://openai.com/favicon.ico"},
+  {n:"Unscreen",c:"video",d:"Automatically remove video backgrounds without green screens. Free for short clips.",u:"https://unscreen.com",l:"https://www.unscreen.com/favicon.ico"},
+  {n:"Suno AI",c:"audio",d:"Create full songs from text prompts — lyrics, melody and vocals all by AI.",u:"https://suno.ai",l:"https://suno.ai/favicon.ico"},
+  {n:"Udio",c:"audio",d:"Free AI music generator that creates studio-quality songs from descriptions.",u:"https://udio.com",l:"https://www.udio.com/favicon.ico"},
+  {n:"Adobe Podcast Enhance",c:"audio",d:"Free AI audio enhancer that removes noise and makes any recording professional.",u:"https://podcast.adobe.com/enhance",l:"https://www.adobe.com/favicon.ico"},
+  {n:"Vocal Remover",c:"audio",d:"Free online tool to separate vocals and instruments from any song.",u:"https://vocalremover.org",l:"https://vocalremover.org/favicon.ico"},
+  {n:"ElevenLabs",c:"audio",d:"AI voice cloning and text-to-speech in 30+ languages. Free tier available.",u:"https://elevenlabs.io",l:"https://elevenlabs.io/favicon.ico"},
+  {n:"Murf AI",c:"audio",d:"Professional AI voice generator for voiceovers and presentations. Free tier.",u:"https://murf.ai",l:"https://murf.ai/favicon.ico"},
+  {n:"Mubert",c:"audio",d:"AI-generated royalty-free music for videos and streams. Generate by mood.",u:"https://mubert.com",l:"https://mubert.com/favicon.ico"},
+  {n:"ChatGPT",c:"study",d:"OpenAI powerful AI assistant. Explain concepts, summarize text and solve problems.",u:"https://chat.openai.com",l:"https://openai.com/favicon.ico"},
+  {n:"Claude",c:"study",d:"Anthropic AI known for detailed, accurate explanations and long document analysis.",u:"https://claude.ai",l:"https://claude.ai/favicon.ico"},
+  {n:"Gemini",c:"study",d:"Google AI model. Great for research, studying, coding help and multimodal tasks.",u:"https://gemini.google.com",l:"https://www.google.com/favicon.ico"},
+  {n:"Perplexity AI",c:"study",d:"AI search engine that cites real web sources. Perfect for research.",u:"https://perplexity.ai",l:"https://www.perplexity.ai/favicon.ico"},
+  {n:"NotebookLM",c:"study",d:"Google free AI notebook. Upload docs, ask questions and generate notes.",u:"https://notebooklm.google.com",l:"https://www.google.com/favicon.ico"},
+  {n:"Notion AI",c:"study",d:"AI note-taking assistant inside Notion. Summarize, generate and organize.",u:"https://notion.so",l:"https://www.notion.so/favicon.ico"},
+  {n:"Anki",c:"study",d:"Free spaced-repetition flashcard app. Use AI plugins to auto-generate cards.",u:"https://apps.ankiweb.net",l:"https://apps.ankiweb.net/favicon.ico"},
+  {n:"Quizlet AI",c:"study",d:"AI-powered flashcard and quiz maker. Upload notes, get study sets instantly.",u:"https://quizlet.com",l:"https://quizlet.com/favicon.ico"},
+  {n:"Photomath",c:"study",d:"Snap a math problem and get step-by-step solutions instantly. Very accurate.",u:"https://photomath.com",l:"https://photomath.com/favicon.ico"},
+  {n:"Wolfram Alpha",c:"study",d:"Computational knowledge engine for math, science and data. Student best friend.",u:"https://wolframalpha.com",l:"https://www.wolframalpha.com/favicon.ico"},
+  {n:"ChatPDF",c:"study",d:"Upload any PDF and have an AI conversation with it. Great for studying.",u:"https://chatpdf.com",l:"https://www.chatpdf.com/favicon.ico"},
+  {n:"GitHub Copilot",c:"coding",d:"AI pair programmer by GitHub. Auto-complete code, fix bugs and explain functions.",u:"https://github.com/features/copilot",l:"https://github.com/favicon.ico"},
+  {n:"Codeium",c:"coding",d:"Completely free AI code assistant with autocomplete for 70+ languages.",u:"https://codeium.com",l:"https://codeium.com/favicon.ico"},
+  {n:"Blackbox AI",c:"coding",d:"Free AI coding assistant with code search, generation and debugging.",u:"https://blackbox.ai",l:"https://www.blackbox.ai/favicon.ico"},
+  {n:"Replit AI",c:"coding",d:"AI-powered online IDE. Build, run and deploy code in your browser.",u:"https://replit.com",l:"https://replit.com/public/icons/favicon.ico"},
+  {n:"Claude (Coding)",c:"coding",d:"Claude by Anthropic excels at debugging, code review and algorithms.",u:"https://claude.ai",l:"https://claude.ai/favicon.ico"},
+  {n:"Canva Magic Suite",c:"design",d:"All-in-one AI design platform with Magic Design and background remover.",u:"https://canva.com",l:"https://www.canva.com/favicon.ico"},
+  {n:"Looka",c:"design",d:"Free AI logo generator. Create professional brand identities in minutes.",u:"https://looka.com",l:"https://looka.com/favicon.ico"},
+  {n:"Krea AI",c:"design",d:"Real-time AI creative tool for image generation and interactive art.",u:"https://krea.ai",l:"https://www.krea.ai/favicon.ico"},
+  {n:"Gamma",c:"design",d:"Free AI presentation maker. Generate beautiful slides from text prompts.",u:"https://gamma.app",l:"https://gamma.app/favicon.ico"},
+  {n:"Beautiful.ai",c:"design",d:"AI-powered slides that auto-layout and design your content professionally.",u:"https://beautiful.ai",l:"https://www.beautiful.ai/favicon.ico"},
+  {n:"QuillBot",c:"writing",d:"AI paraphrasing, summarizing and grammar correction. Great free features.",u:"https://quillbot.com",l:"https://quillbot.com/favicon.ico"},
+  {n:"Grammarly",c:"writing",d:"AI writing assistant for grammar, clarity, tone and plagiarism. Free tier.",u:"https://grammarly.com",l:"https://www.grammarly.com/favicon.ico"},
+  {n:"Copy.ai",c:"writing",d:"AI copywriter for marketing copy, blogs, social captions and product descriptions.",u:"https://copy.ai",l:"https://www.copy.ai/favicon.ico"},
+  {n:"Rytr",c:"writing",d:"Free AI writing assistant for emails, blogs and social posts. 40+ use cases.",u:"https://rytr.me",l:"https://rytr.me/favicon.ico"},
+  {n:"Otter.ai",c:"productivity",d:"AI meeting transcription and notes. Automatically capture conversations.",u:"https://otter.ai",l:"https://otter.ai/favicon.ico"},
+  {n:"Fireflies.ai",c:"productivity",d:"AI notetaker for Zoom, Meet and Teams. Get searchable transcripts.",u:"https://fireflies.ai",l:"https://fireflies.ai/favicon.ico"},
+  {n:"Taskade",c:"productivity",d:"Free AI project management and task automation. Plan and collaborate.",u:"https://taskade.com",l:"https://www.taskade.com/favicon.ico"},
+  {n:"tl;dv",c:"productivity",d:"Free meeting recorder with AI summaries and timestamps.",u:"https://tldv.io",l:"https://tldv.io/favicon.ico"},
+  {n:"DeepL",c:"translation",d:"The world most accurate AI translator. 30+ languages with natural phrasing.",u:"https://deepl.com",l:"https://www.deepl.com/favicon.ico"},
+  {n:"Google Translate",c:"translation",d:"Free translation for 100+ languages with document and voice translation.",u:"https://translate.google.com",l:"https://www.google.com/favicon.ico"},
+  {n:"Duolingo",c:"translation",d:"Free AI language learning app with personalized lessons and practice.",u:"https://duolingo.com",l:"https://www.duolingo.com/favicon.ico"}
+];
+
+var FEAT=[
+  {n:"NotebookLM",l:"https://www.google.com/favicon.ico",tag:"Study & Research",d:"Google most powerful free AI research tool. Upload PDFs, textbooks and notes — ask questions, generate summaries and create study guides. Completely free and game-changing for students.",u:"https://notebooklm.google.com"},
+  {n:"Suno AI",l:"https://suno.ai/favicon.ico",tag:"AI Music Generation",d:"Create full professional songs from a text prompt in seconds. Suno generates melody, rhythm, lyrics AND vocals. Free credits daily — just describe your song.",u:"https://suno.ai"},
+  {n:"CapCut",l:"https://www.capcut.com/favicon.ico",tag:"Video Editing",d:"The most powerful free AI video editor. Auto captions, background removal, trending effects. Used by over 200 million creators worldwide.",u:"https://capcut.com"},
+  {n:"Perplexity AI",l:"https://www.perplexity.ai/favicon.ico",tag:"AI Search & Research",d:"The smarter alternative to Google Search. Get AI-curated answers with real sources cited. Your ultimate research companion.",u:"https://perplexity.ai"},
+  {n:"ElevenLabs",l:"https://elevenlabs.io/favicon.ico",tag:"Voice & Audio AI",d:"The gold standard in AI voice generation. Clone any voice, create ultra-realistic voiceovers in 30+ languages. Free tier: 10,000 characters per month.",u:"https://elevenlabs.io"}
+];
+
+var SVC=[
+  {ico:"🎨",title:"Canva Pro",desc:"Full Canva Pro on your personal account. 100M+ premium assets, Brand Kit, premium templates and team features.",price:"₹199",sfx:"/month",hot:true,id:"canva1",inc:["100M+ Premium Assets","Custom Brand Kit","Remove Backgrounds","Premium Templates","Team Collaboration"]},
+  {ico:"🎨",title:"Canva Pro — 3 Months",desc:"Save more with our 3-month Canva Pro bundle. Same full access at a better rate.",price:"₹499",sfx:"/3 months",hot:false,id:"canva3",inc:["3 Months Full Access","Save ₹98 vs monthly","All Pro Features","Priority Support"]},
+  {ico:"🖥️",title:"Photoshop Setup Guide",desc:"Step-by-step personalized guidance to get Adobe Photoshop free trial, student plan or best free alternatives.",price:"₹199",sfx:"one-time",hot:false,id:"photoshop",inc:["Free Trial Setup","Student Plan Guide","Best Free Alternatives","Video Walkthrough"]},
+  {ico:"🤖",title:"AI Tool Consultation",desc:"One-on-one session to find the right AI tools for your needs and get everything set up and working.",price:"₹399",sfx:"per session",hot:false,id:"consult",inc:["60 Min Session","WhatsApp / Video Call","Custom Tool Plan","Follow-up Support"]},
+  {ico:"🎓",title:"Student AI Toolkit",desc:"Complete AI toolkit for students — Canva Pro, study tools, note generators, research assistants bundled together.",price:"₹499",sfx:"one-time",hot:true,id:"student",inc:["Canva Pro 1 Month","AI Study Tools Guide","1 Free Consultation","Research Tool Setup"]},
+  {ico:"🎬",title:"Creator Toolkit",desc:"Everything a content creator needs — Canva Pro, video AI tools, caption generators and brand setup.",price:"₹799",sfx:"/month",hot:false,id:"creator",inc:["Canva Pro","Video AI Tools","Caption Generators","Brand Kit Setup"]},
+  {ico:"🏢",title:"Business AI Automation",desc:"Automate repetitive business tasks with AI. Custom workflows, tool integrations and team training.",price:"₹1,999",sfx:"/ project",hot:false,id:"biz",inc:["Custom AI Workflows","Tool Integration","Team Training","Ongoing Support"]},
+  {ico:"🌐",title:"Custom AI Website",desc:"We build you a professional AI-powered website or landing page, fully customized to your brand.",price:"₹4,999",sfx:"onwards",hot:false,id:"web",inc:["Full Custom Design","Mobile Responsive","AI Features Built-in","1 Month Support"]}
+];
+
+var SVCD={
+  canva1:{title:"Canva Pro — Monthly",price:"₹199/month",desc:"Full Canva Pro access on your account. 100M+ assets, Brand Kit, premium templates included."},
+  canva3:{title:"Canva Pro — 3 Months",price:"₹499 for 3 months",desc:"3 months of full Canva Pro access. Best value option with all Pro features."},
+  photoshop:{title:"Photoshop Setup Guide",price:"₹199",desc:"Personalized guidance to get Photoshop via free trial, student plan or free alternatives."},
+  consult:{title:"AI Tool Consultation",price:"₹399",desc:"60-minute one-on-one session via WhatsApp or video call. Custom AI tool plan for you."},
+  student:{title:"Student AI Toolkit",price:"₹499",desc:"Canva Pro 1 month + AI study tools guide + 1 free consultation session."},
+  creator:{title:"Creator Toolkit",price:"₹799/month",desc:"Canva Pro + video AI tools + caption generators + brand kit setup."},
+  biz:{title:"Business AI Automation",price:"₹1,999/project",desc:"Custom AI automation setup for your business workflows, tools and team."},
+  web:{title:"Custom AI Website",price:"₹4,999+",desc:"We build a fully custom, mobile-responsive AI-powered website for your brand."}
+};
+
+var FAQS=[
+  {q:"How do I get Canva Pro at ₹199?",a:"Simply contact us on WhatsApp (+91 86430 08475). We provide shared Canva Pro access that works on your existing account. Pay via UPI or bank transfer, and access is delivered within 2 hours."},
+  {q:"Is this Canva Pro access safe to use?",a:"Yes, it is completely safe. We provide team-based shared access which is a legitimate method. Your existing Canva account and designs are fully protected."},
+  {q:"How do I pay? What methods do you accept?",a:"We accept UPI (GPay, PhonePe, Paytm), bank transfer, and cash. Simply WhatsApp us, we will share payment details directly. No third-party payment gateway required."},
+  {q:"How quickly do I get access after payment?",a:"For Canva Pro and digital services, access is delivered within 2 hours of payment confirmation. Just send us your payment screenshot on WhatsApp."},
+  {q:"What is included in the Student AI Toolkit?",a:"The Student AI Toolkit includes Canva Pro for 1 month, a curated AI study tools guide, setup help for tools like NotebookLM and ChatGPT, and one free 30-minute consultation session."},
+  {q:"Can I get a refund?",a:"Yes, we offer a 24-hour refund policy. If you are not satisfied, just WhatsApp us with your payment details and we will refund within the same day."},
+  {q:"Do you offer discounts for students?",a:"Yes! Students get special pricing. The Student AI Toolkit at ₹499 is already our best value deal. You can also ask for a custom quote on WhatsApp."},
+  {q:"What is the Custom AI Website service?",a:"We design and develop a complete AI-powered website or landing page for your business or brand. Starting at ₹4,999, includes custom design, mobile responsiveness and AI features. Contact us for a free quote."}
+];
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━
+// HELPERS
+// ━━━━━━━━━━━━━━━━━━━━━━━━
+var CLR=["#7c3aed","#3b82f6","#06b6d4","#ec4899","#10b981","#f59e0b","#ef4444","#8b5cf6"];
+function gc(n){return CLR[n.charCodeAt(0)%CLR.length];}
+function catL(c){return{photo:"Photo",video:"Video",audio:"Audio",study:"Study",coding:"Coding",design:"Design",writing:"Writing",productivity:"Productivity",translation:"Translation"}[c]||c;}
+function tagClass(c){return{photo:"tp",video:"tv",audio:"ta",study:"ts",coding:"tco",design:"td",writing:"tw",productivity:"tpr",translation:"ttr"}[c]||"";}
+function lg(logo,name,sz){
+  sz=sz||32;var bg=gc(name);var ini=name.substring(0,2).toUpperCase();
+  return '<img src="'+logo+'" alt="'+name+'" style="width:'+sz+'px;height:'+sz+'px;object-fit:contain;border-radius:4px;display:block;" onerror="this.style.display=\'none\';this.nextSibling.style.display=\'flex\';" loading="lazy"/>'
+        +'<div style="width:'+sz+'px;height:'+sz+'px;background:'+bg+';border-radius:4px;display:none;align-items:center;justify-content:center;font-size:'+(sz<40?'10':'13')+'px;font-weight:800;color:#fff;flex-shrink:0;">'+ini+'</div>';
+}
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━
+// STATE
+// ━━━━━━━━━━━━━━━━━━━━━━━━
+var cat="all",srch="",si=0,stimer=null,cpay={};
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━
+// TOOLS
+// ━━━━━━━━━━━━━━━━━━━━━━━━
+function rTools(){
+  var g=document.getElementById("tgrid"),nr=document.getElementById("nores"),cnt=document.getElementById("tcnt");
+  var q=srch.toLowerCase();
+  var f=T.filter(function(t){
+    return(cat==="all"||t.c===cat)&&(!q||t.n.toLowerCase().indexOf(q)>=0||t.d.toLowerCase().indexOf(q)>=0||t.c.indexOf(q)>=0);
+  });
+  cnt.textContent=f.length;
+  if(!f.length){g.innerHTML="";nr.style.display="block";return;}
+  nr.style.display="none";
+  g.innerHTML=f.map(function(t){
+    return '<div class="tc">'
+      +'<div class="tc-top"><div class="tlog" style="display:flex;align-items:center;justify-content:center;">'+lg(t.l,t.n,30)+'</div><span class="ttag '+tagClass(t.c)+'">'+catL(t.c)+'</span></div>'
+      +'<div><div class="tname">'+t.n+'</div><div class="tdesc">'+t.d+'</div></div>'
+      +'<a href="'+t.u+'" target="_blank" rel="noopener" class="tvis">Visit Website <svg width="10" height="10" viewBox="0 0 12 12" fill="none"><path d="M1 11L11 1M11 1H5M11 1V7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>'
+      +'</div>';
+  }).join("");
+}
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━
+// FEATURED SLIDER
+// ━━━━━━━━━━━━━━━━━━━━━━━━
+function rFeat(){
+  var tr=document.getElementById("strack"),dt=document.getElementById("sdots");
+  tr.innerHTML=FEAT.map(function(f){
+    return '<div class="fcard">'
+      +'<div class="fcard-ico">'+lg(f.l,f.n,60)+'</div>'
+      +'<div class="fcard-info">'
+        +'<div class="fcard-tag">⭐ '+f.tag+'</div>'
+        +'<div class="fcard-name">'+f.n+'</div>'
+        +'<p class="fcard-desc">'+f.d+'</p>'
+        +'<a href="'+f.u+'" target="_blank" rel="noopener" class="btn-p">Try for Free <svg width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M2 14L14 2M14 2H6M14 2V10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>'
+      +'</div>'
+    +'</div>';
+  }).join("");
+  dt.innerHTML=FEAT.map(function(_,i){return'<button class="dot'+(i===0?" act":"")+'" data-i="'+i+'"></button>';}).join("");
+  dt.querySelectorAll(".dot").forEach(function(d){d.addEventListener("click",function(){gSlide(+d.dataset.i);});});
+}
+function gSlide(i){
+  si=i;
+  document.getElementById("strack").style.transform="translateX(-"+i*100+"%)";
+  document.querySelectorAll(".dot").forEach(function(d,j){d.classList.toggle("act",j===i);});
+}
+function aSlide(){stimer=setInterval(function(){gSlide((si+1)%FEAT.length);},4800);}
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━
+// SERVICES
+// ━━━━━━━━━━━━━━━━━━━━━━━━
+function rSvc(){
+  var g=document.getElementById("sgrid");
+  g.innerHTML=SVC.map(function(s){
+    var incHtml=s.inc?'<div class="sc2-inc">'+s.inc.map(function(i){return'<div class="inc-row"><span>✓</span>'+i+'</div>';}).join("")+'</div>':"";
+    return '<div class="sc2'+(s.hot?" hot":"")+'">'
+      +'<div class="sc2-ico">'+s.ico+'</div>'
+      +'<div class="sc2-title">'+s.title+'</div>'
+      +'<div class="sc2-desc">'+s.desc+'</div>'
+      +incHtml
+      +'<div class="sc2-price">'+s.price+' <span class="psfx">'+s.sfx+'</span></div>'
+      +'<button class="sbtn'+(s.hot?"":" out")+'" data-sid="'+s.id+'">'+(s.hot?"Buy Now — "+s.price:"Get Started")+'</button>'
+    +'</div>';
+  }).join("");
+  g.querySelectorAll(".sbtn").forEach(function(b){
+    b.addEventListener("click",function(){var d=SVCD[b.dataset.sid];if(d)openPay(d.title,d.price,d.desc);});
+  });
+}
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━
+// FAQ
+// ━━━━━━━━━━━━━━━━━━━━━━━━
+function rFAQ(){
+  document.getElementById("faqlist").innerHTML=FAQS.map(function(f,i){
+    return '<div style="background:var(--card);border:1px solid var(--b);border-radius:var(--rs);overflow:hidden;transition:border-color .2s;" id="fi'+i+'">'
+      +'<button style="width:100%;padding:1.15rem 1.4rem;background:none;border:none;display:flex;align-items:center;justify-content:space-between;gap:1rem;color:var(--text);font-family:var(--font);font-size:.9rem;font-weight:600;cursor:pointer;text-align:left;" onclick="tFAQ('+i+')">'
+        +'<span>'+f.q+'</span><span style="color:var(--muted);transition:transform .3s;flex-shrink:0;" id="fa'+i+'">▼</span>'
+      +'</button>'
+      +'<div style="max-height:0;overflow:hidden;transition:max-height .38s ease;" id="fb'+i+'">'
+        +'<div style="padding:0 1.4rem 1.15rem;color:var(--muted);font-size:.86rem;line-height:1.72;">'+f.a+'</div>'
+      +'</div>'
+    +'</div>';
+  }).join("");
+}
+function tFAQ(i){
+  FAQS.forEach(function(_,j){
+    document.getElementById("fb"+j).style.maxHeight="0";
+    document.getElementById("fi"+j).style.borderColor="var(--b)";
+    document.getElementById("fa"+j).style.transform="rotate(0deg)";
+  });
+  var fb=document.getElementById("fb"+i);
+  if(fb.style.maxHeight==="0px"||fb.style.maxHeight==="0"||fb.style.maxHeight===""){
+    fb.style.maxHeight="280px";
+    document.getElementById("fi"+i).style.borderColor="rgba(124,58,237,.45)";
+    document.getElementById("fa"+i).style.transform="rotate(180deg)";
+  }
+}
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━
+// PAYMENT MODAL
+// ━━━━━━━━━━━━━━━━━━━━━━━━
+function openPay(title,price,desc){
+  cpay={title:title,price:price,desc:desc};
+  document.getElementById("mt").textContent=title;
+  document.getElementById("md").textContent=desc;
+  document.getElementById("mpr").textContent=price;
+  document.getElementById("mbtns").style.display="block";
+  document.getElementById("ms").style.display="none";
+  // Update WhatsApp links with service name pre-filled
+  var msg=encodeURIComponent("Hi, I want to purchase: "+title+" ("+price+"). Please guide me for payment.");
+  document.querySelectorAll(".pay-row").forEach(function(a,i){
+    var nums=["918643008475","917879850970"];
+    if(i<2)a.href="https://wa.me/"+nums[i]+"?text="+msg;
+  });
+  document.getElementById("pmod").classList.add("open");
+  document.body.style.overflow="hidden";
+}
+function closePay(){document.getElementById("pmod").classList.remove("open");document.body.style.overflow="";}
+document.getElementById("mcl").addEventListener("click",closePay);
+document.getElementById("pmod").addEventListener("click",function(e){if(e.target===this)closePay();});
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━
+// CONTACT FORM
+// ━━━━━━━━━━━━━━━━━━━━━━━━
+document.getElementById("cform").addEventListener("submit",function(e){
+  e.preventDefault();
+  var nm=document.getElementById("cName").value.trim();
+  var em=document.getElementById("cEmail").value.trim();
+  if(!nm||!em){alert("Please enter your name and email.");return;}
+  try{
+    var d={name:nm,email:em,phone:document.getElementById("cPhone").value.trim(),service:document.getElementById("cService").value,msg:document.getElementById("cMsg").value.trim(),date:new Date().toISOString()};
+    var c=JSON.parse(localStorage.getItem("nxa_c")||"[]");c.push(d);localStorage.setItem("nxa_c",JSON.stringify(c));
+  }catch(e){}
+  var ok=document.getElementById("fok");ok.style.display="block";
+  this.reset();setTimeout(function(){ok.style.display="none";},6000);
+});
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━
+// SEARCH
+// ━━━━━━━━━━━━━━━━━━━━━━━━
+document.getElementById("srch").addEventListener("input",function(){
+  srch=this.value;
+  document.getElementById("scx").classList.toggle("on",!!this.value);
+  rTools();
+});
+document.getElementById("scx").addEventListener("click",function(){
+  document.getElementById("srch").value="";srch="";this.classList.remove("on");rTools();
+});
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━
+// FILTER TABS
+// ━━━━━━━━━━━━━━━━━━━━━━━━
+document.getElementById("tools").addEventListener("click",function(e){
+  var t=e.target.closest(".ft");if(!t)return;
+  document.querySelectorAll(".ft").forEach(function(x){x.classList.remove("act");});
+  t.classList.add("act");cat=t.dataset.c;rTools();
+});
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━
+// SLIDER BUTTONS
+// ━━━━━━━━━━━━━━━━━━━━━━━━
+document.getElementById("sprev").addEventListener("click",function(){clearInterval(stimer);gSlide((si-1+FEAT.length)%FEAT.length);aSlide();});
+document.getElementById("snext").addEventListener("click",function(){clearInterval(stimer);gSlide((si+1)%FEAT.length);aSlide();});
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━
+// SCROLL
+// ━━━━━━━━━━━━━━━━━━━━━━━━
+window.addEventListener("scroll",function(){
+  document.getElementById("nav").classList.toggle("on",window.scrollY>50);
+  document.getElementById("btt").classList.toggle("on",window.scrollY>500);
+  var mx=document.documentElement.scrollHeight-window.innerHeight;
+  document.getElementById("sp").style.width=(mx>0?(window.scrollY/mx*100):0)+"%";
+  document.querySelectorAll(".rv:not(.on)").forEach(function(el){
+    if(el.getBoundingClientRect().top<window.innerHeight-60)el.classList.add("on");
+  });
+},{passive:true});
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━
+// BACK TO TOP
+// ━━━━━━━━━━━━━━━━━━━━━━━━
+document.getElementById("btt").addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"});});
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━
+// MOBILE NAV
+// ━━━━━━━━━━━━━━━━━━━━━━━━
+document.getElementById("hbg").addEventListener("click",function(){document.getElementById("mob").classList.add("open");document.body.style.overflow="hidden";});
+document.getElementById("mobx").addEventListener("click",cMob);
+document.getElementById("mob").querySelectorAll(".mob-a,.btn-cta").forEach(function(a){a.addEventListener("click",cMob);});
+function cMob(){document.getElementById("mob").classList.remove("open");document.body.style.overflow="";}
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━
+// COUNTERS
+// ━━━━━━━━━━━━━━━━━━━━━━━━
+function runCtr(){
+  document.querySelectorAll(".stn[data-t]").forEach(function(el){
+    var tg=+el.dataset.t,cur=0,step=tg/65;
+    var tm=setInterval(function(){
+      cur=Math.min(cur+step,tg);
+      el.textContent=Math.floor(cur).toLocaleString();
+      if(cur>=tg)clearInterval(tm);
+    },16);
+  });
+}
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━
+// INIT — runs immediately
+// ━━━━━━━━━━━━━━━━━━━━━━━━
+rTools();
+rFeat();
+rSvc();
+rFAQ();
+aSlide();
+runCtr();
+</script>
+</body>
+</html>
